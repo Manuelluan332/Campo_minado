@@ -1,12 +1,13 @@
 package Brcod3;
 
+import excecao.ExplosaoException;
 import modelo.Campo;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class testTest {
+class cod3Test {
 private Campo campo;
  @BeforeEach
 
@@ -54,10 +55,60 @@ private Campo campo;
 
     }
     @Test
-    void testeAlternaMarcacaoDuasVezes(){
+    void testeAlternaMarcacaoDuasVezesChamada(){
      campo.altenarMarcacao();
      campo.altenarMarcacao();
         assertFalse(campo.isMarcado());
 
+    }
+    @Test
+    void abrirCampoNaominadoMarcacao(){
+        assertTrue(campo.abrir());
+
+    } @Test
+    void testeAbirCampoNaoMarcado(){
+     campo.altenarMarcacao();
+        assertFalse(campo.abrir());
+
+    }
+    @Test
+    void testeAbirMinadoMarcado(){
+     campo.altenarMarcacao();
+     campo.minar();
+        assertFalse(campo.abrir());
+
+    } @Test
+    void testeAbirMinadoNaoMarcado(){
+    campo.minar();
+     assertThrows(ExplosaoException.class, ()->{
+        campo.abrir();
+     });
+    }
+
+    @Test
+    void testeComVizinhos1(){
+     Campo campo11 = new Campo(1,1);
+     Campo campo22 = new Campo(2,2);
+     campo22.adicionaVizinho(campo11);
+
+     campo.adicionaVizinho(campo22);
+     campo.abrir();
+
+        assertTrue(campo22.isAberto() && campo11.isAberto());
+    }
+
+    @Test
+    void testeComVizinhos2(){
+     Campo campo11 = new Campo(1,1);
+     Campo campo12 = new Campo(1,1);
+     campo12.minar();
+
+     Campo campo22 = new Campo(2,2);
+     campo22.adicionaVizinho(campo11);
+     campo22.adicionaVizinho(campo12);
+
+     campo.adicionaVizinho(campo22);
+     campo.abrir();
+        assertTrue(campo22.isAberto() && campo11.isFechado());
     }
 }
